@@ -1,0 +1,35 @@
+version: "3.9"
+services:
+  db:
+    image: mariadb:10.6
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  openspy:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: db
+      MYSQL_ROOT_PASSWORD: secret
+    command: ["./openspy"]
+    ports:
+      - "6667:6667"   # peerchat
+      - "28910:28910" # serverbrowsing SBPORT
+      - "27900:27900" # (common gamespy master)
+      - "29900:29900"
+      - "29901:29901"
+      - "27901:27901"
+    volumes:
+      - ./openspy.cfg:/srv/openspy/openspy.cfg:ro
+volumes:
+  db_data:

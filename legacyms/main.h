@@ -18,7 +18,11 @@
 #include <netdb.h>
 #include <pthread.h>
 #include <sys/times.h>
+#ifdef __has_include
+#if __has_include(<stropts.h>)
 #include <stropts.h>
+#endif
+#endif
 #endif
 #include <fcntl.h>
 #include <ctype.h>
@@ -41,9 +45,10 @@ extern MYSQL *conn;
 extern modLoadOptions servoptions;
 extern modInfo moduleInfo;
 bool do_db_check();
-extern "C" {
-modInfo *openspy_modInfo();
-void *openspy_mod_run(modLoadOptions *options);
-bool openspy_mod_query(char *sendmodule, void *data,int len);
+extern "C"
+{
+    modInfo *openspy_modInfo();
+    void *openspy_mod_run(modLoadOptions *options);
+    bool openspy_mod_query(char *sendmodule, void *data, int len);
 }
 #endif

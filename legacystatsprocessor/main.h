@@ -19,7 +19,11 @@
 #include <netdb.h>
 #include <pthread.h>
 #include <sys/times.h>
+#ifdef __has_include
+#if __has_include(<stropts.h>)
 #include <stropts.h>
+#endif
+#endif
 #endif
 #include <fcntl.h>
 #include <ctype.h>
@@ -40,7 +44,8 @@
 extern MYSQL *conn;
 extern MYSQL_RES *res;
 extern MYSQL_ROW row;
-extern "C" {
+extern "C"
+{
 #ifndef _LSB_NO_LUA
 #include <lua.h>
 #include <lauxlib.h>
@@ -52,13 +57,13 @@ extern "C" {
 #endif
 
 #ifndef lua_open
-#define lua_open  luaL_newstate
+#define lua_open luaL_newstate
 #endif
 
 #endif
-extern lua_State *l;
+    extern lua_State *l;
 #endif
-modInfo *openspy_modInfo();
-void *openspy_mod_run(modLoadOptions *options);
-bool openspy_mod_query(char *sendmodule, void *data,int len);
+    modInfo *openspy_modInfo();
+    void *openspy_mod_run(modLoadOptions *options);
+    bool openspy_mod_query(char *sendmodule, void *data, int len);
 }

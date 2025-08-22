@@ -19,7 +19,11 @@ typedef int socklen_t;
 #include <netdb.h>
 #include <pthread.h>
 #include <sys/times.h>
+#ifdef __has_include
+#if __has_include(<stropts.h>)
 #include <stropts.h>
+#endif
+#endif
 #define stricmp strcasecmp
 #define sprintf_s snprintf
 #define strnicmp strncasecmp
@@ -43,15 +47,17 @@ typedef int socklen_t;
 extern MYSQL *conn;
 extern modLoadOptions servoptions;
 extern modInfo moduleInfo;
-typedef struct {
+typedef struct
+{
 	int sd;
-	struct  sockaddr_in peer;
-}threadOptions;
+	struct sockaddr_in peer;
+} threadOptions;
 void *processConnection(threadOptions *options);
 bool do_db_check();
-extern "C" {
-modInfo *openspy_modInfo();
-void *openspy_mod_run(modLoadOptions *options);
-bool openspy_mod_query(char *sendmodule, void *data,int len);
+extern "C"
+{
+	modInfo *openspy_modInfo();
+	void *openspy_mod_run(modLoadOptions *options);
+	bool openspy_mod_query(char *sendmodule, void *data, int len);
 }
 #endif

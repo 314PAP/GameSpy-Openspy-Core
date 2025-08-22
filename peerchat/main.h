@@ -5,24 +5,28 @@
 #include <stdlib.h>
 #include <string.h>
 #ifdef _WIN32
-	#define WIN32_LEAN_AND_MEAN
-	#include <Windows.h>
-	#include <WinSock2.h>
-	typedef int ssize_t;
-	typedef int socklen_t;
-#else 
-    #include <unistd.h>
-    #include <sys/socket.h>
-    #include <sys/types.h>
-    #include <arpa/inet.h>
-    #include <netinet/in.h>
-    #include <signal.h>
-    #include <netdb.h>
-    #include <pthread.h>
-    #include <sys/times.h>
-    #include <fcntl.h>
-    #include <ctype.h>
-    #include <stropts.h>
+#define WIN32_LEAN_AND_MEAN
+#include <Windows.h>
+#include <WinSock2.h>
+typedef int ssize_t;
+typedef int socklen_t;
+#else
+#include <unistd.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <signal.h>
+#include <netdb.h>
+#include <pthread.h>
+#include <sys/times.h>
+#include <fcntl.h>
+#include <ctype.h>
+#ifdef __has_include
+#if __has_include(<stropts.h>)
+#include <stropts.h>
+#endif
+#endif
 #endif
 #include <openspy/structs.h>
 #include <common/helpers.h>
@@ -45,12 +49,13 @@
 #endif
 class Client;
 class Channel;
-//#define _CRT_SECURE_NO_WARNINGS //Define them in the project rather than here
-#pragma warning(disable:4996)
-#pragma warning(disable:4018)
+// #define _CRT_SECURE_NO_WARNINGS //Define them in the project rather than here
+#pragma warning(disable : 4996)
+#pragma warning(disable : 4018)
 bool do_db_check();
-extern "C" { 
-void *openspy_mod_run(modLoadOptions *options);
-modInfo *openspy_modInfo();
-bool openspy_mod_query(char *sendmodule, void *data,int len);
+extern "C"
+{
+    void *openspy_mod_run(modLoadOptions *options);
+    modInfo *openspy_modInfo();
+    bool openspy_mod_query(char *sendmodule, void *data, int len);
 }

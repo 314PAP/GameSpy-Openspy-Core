@@ -20,7 +20,11 @@ typedef int socklen_t;
 #include <netdb.h>
 #include <pthread.h>
 #include <sys/times.h>
+#ifdef __has_include
+#if __has_include(<stropts.h>)
 #include <stropts.h>
+#endif
+#endif
 #include <GeoIP.h>
 #define stricmp strcasecmp
 #define sprintf_s snprintf
@@ -50,8 +54,9 @@ typedef int socklen_t;
 #define QR_MAGIC_1 0xFE
 #define QR_MAGIC_2 0xFD
 void checkTimeouts();
-extern "C" {
-modInfo *openspy_modInfo();
-void *openspy_mod_run(modLoadOptions *options);
-bool openspy_mod_query(char *sendmodule, void *data,int len);
+extern "C"
+{
+    modInfo *openspy_modInfo();
+    void *openspy_mod_run(modLoadOptions *options);
+    bool openspy_mod_query(char *sendmodule, void *data, int len);
 }

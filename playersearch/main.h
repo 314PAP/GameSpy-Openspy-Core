@@ -21,7 +21,11 @@ typedef int socklen_t;
 #include <netdb.h>
 #include <pthread.h>
 #include <sys/times.h>
+#ifdef __has_include
+#if __has_include(<stropts.h>)
 #include <stropts.h>
+#endif
+#endif
 #endif
 #include <fcntl.h>
 #include <ctype.h>
@@ -36,13 +40,15 @@ typedef int socklen_t;
 extern MYSQL *conn;
 extern MYSQL_RES *res;
 extern MYSQL_ROW row;
-typedef struct {
+typedef struct
+{
 	int sd;
-}threadOptions;
+} threadOptions;
 void *processConnection(threadOptions *options);
-extern "C" {
-modInfo *openspy_modInfo();
-void *openspy_mod_run(modLoadOptions *options);
-bool openspy_mod_query(char *sendmodule, void *data,int len);
+extern "C"
+{
+	modInfo *openspy_modInfo();
+	void *openspy_mod_run(modLoadOptions *options);
+	bool openspy_mod_query(char *sendmodule, void *data, int len);
 }
 #endif
