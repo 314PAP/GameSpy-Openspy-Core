@@ -9,7 +9,7 @@ RUN mkdir -p openspy/modules && make start
 
 FROM debian:stable-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libmysqlclient-dev libgeoip1 libssl3 zlib1g liblua5.4-0 && rm -rf /var/lib/apt/lists/*
+    libmysqlclient-dev libgeoip1 libssl3 zlib1g liblua5.4-0 mariadb-client bash && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv/openspy
 COPY --from=build /app/openspy/openspy ./openspy
 COPY --from=build /app/openspy/modules ./openspy/modules

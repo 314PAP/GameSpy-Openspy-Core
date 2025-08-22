@@ -21,7 +21,7 @@ services:
     environment:
       MYSQL_HOST: db
       MYSQL_ROOT_PASSWORD: secret
-    command: ["./openspy"]
+    command: ["bash","-c","./scripts/init_db.sh && exec ./openspy"]
     ports:
       - "6667:6667"   # peerchat
       - "28910:28910" # serverbrowsing SBPORT
