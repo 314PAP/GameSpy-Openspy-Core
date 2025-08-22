@@ -19,3 +19,9 @@ x64/
 *.VC.db
 *.ipch
 ipch/
+# Local history and build artifacts
+.history/
+openspy/openspy
+openspy/modules/*.so
+build_attempt*.log
+build_*.log
