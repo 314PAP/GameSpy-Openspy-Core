@@ -25,3 +25,7 @@ openspy/openspy
 openspy/modules/*.so
 build_attempt*.log
 build_*.log
+
+# Core dumps
+openspy/core.*
+core.*
