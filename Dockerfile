@@ -11,8 +11,8 @@ FROM debian:stable-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libmariadb3 libgeoip1t64 libssl3 zlib1g liblua5.4-0 mariadb-client bash && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv/openspy
-COPY --from=build /app/openspy/openspy ./openspy
-COPY --from=build /app/openspy/modules ./openspy/modules
+# Copy entire openspy build directory (binary + modules hierarchy)
+COPY --from=build /app/openspy ./openspy
 COPY openspy.cfg ./openspy.cfg
 COPY GameTracker.sql Gamemaster.sql Presence.sql ./
 COPY scripts/init_db.sh ./scripts/init_db.sh
